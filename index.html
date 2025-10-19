@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live CC App by Kamal Sir</title>
+    <style>
+        * {
+            font-size: 40px;
+            text-align: center;
+            margin: auto;
+        }
+        body {
+            background-color: lightblue;
+        }
+        h2 {
+            width: 70%;
+            border: solid;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+    <br>
+    <h1>Live CC App</h1>
+    <br>
+    <form onsubmit="show()">
+        Amt in $ /&gt;
+        <input type="number" step="0.01" id="amt" placeholder="Enter Amount in USD">
+        <br><br>
+        <input type="submit" value="Convert">
+    </form>
+    <br>
+    <br>
+    <h2 id="msg"></h2>
+    <script>
+        function show() {
+            event.preventDefault();
+            let amt = document.getElementById("amt");
+            let msg = document.getElementById("msg");
+
+            if (amt.value === "") {
+                alert("Please enter amount");
+                msg.innerHTML = "";
+                amt.focus();
+                return;
+            }
+
+            let url = "https://api.exchangerate-api.com/v4/latest/USD";
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    let DOLLAR = data.rates.INR;
+                    let aid = parseFloat(amt.value);
+                    let air = aid * DOLLAR;
+                    let ans = "Rs " + air.toFixed(2);
+                    msg.innerHTML = ans;
+                })
+                .catch(err => {
+                    alert("Issue * " + err);
+                });
+        }
+    </script>
+</body>
+</html>
